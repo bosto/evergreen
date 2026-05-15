@@ -110,7 +110,7 @@ Font sizes are configured as Tailwind tokens in `tailwind.config.ts`: use `text-
 
 ### DependencyGraph
 
-`components/graph/DependencyGraph.tsx` is a ReactFlow canvas loaded with `next/dynamic` and `ssr: false` (required because ReactFlow is browser-only). Graph page uses `-m-6` to break out of the standard `p-6` padding and fill the viewport.
+`components/graph/DependencyGraph.tsx` is a ReactFlow canvas. `app/graph/page.tsx` loads it via `next/dynamic` with `ssr: false` (required because ReactFlow is browser-only). The graph page uses `-m-6` to break out of the standard `p-6` padding and fill the viewport.
 
 ## Adding a new page
 
