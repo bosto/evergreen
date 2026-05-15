@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg-app: #0A0B0E;
+  --bg-surface-1: #111317;
+  --bg-surface-2: #16181D;
+  --bg-surface-3: #1B1E25;
+  --bg-surface-4: #232730;
+  --fg-1: #E6E8EE;
+  --fg-2: #A0A4AE;
+  --fg-3: #6B7280;
+  --fg-4: #4A4F5A;
+  --border-1: #22252C;
+  --border-2: #2D3038;
+  --border-3: #353944;
+  --accent-ai: #6BE5C6;
+  --accent-ai-hover: #82EBD0;
+  --accent-ai-press: #54D6B5;
+  --accent-ai-soft: rgba(107,229,198,0.12);
+  --accent-ai-ring: rgba(107,229,198,0.32);
+  --sev-critical: #FF4D6D;
+  --sev-high: #FF8A3D;
+  --sev-medium: #F5C451;
+  --sev-low: #5CB8FF;
+  --status-success: #4ADE80;
+  --status-failed: #FF4D6D;
+  --status-warning: #F5C451;
+  --status-running: #5CB8FF;
+  --status-pending: #A0A4AE;
+  --diff-add-bg: rgba(74,222,128,0.08);
+  --diff-add-fg: #79E6A2;
+  --diff-del-bg: rgba(255,77,109,0.08);
+  --diff-del-fg: #FF8A9D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 13px;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--fg-1);
+  font-family: var(--font-sans, 'Geist', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface-1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-4);
+}
+
+/* Pulse animation for RUNNING status */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* Mono chip */
+.mono {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+/* Table base */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  text-align: left;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-1);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.data-table td {
+  padding: 0 12px;
+  height: 32px;
+  border-bottom: 1px solid var(--border-1);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background-color: var(--bg-surface-2);
+}
