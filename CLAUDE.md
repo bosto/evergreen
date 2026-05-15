@@ -20,6 +20,8 @@ There is no test suite configured. Type-check with `npx tsc --noEmit` from `apps
 
 ## Architecture
 
+> All file paths below are relative to `apps/web/` unless otherwise noted.
+
 ### Stack
 
 Next.js 15 App Router · React 19 · TypeScript · Tailwind CSS · ReactFlow · TanStack Query · Zustand · Lucide React
@@ -30,7 +32,7 @@ Next.js 15 App Router · React 19 · TypeScript · Tailwind CSS · ReactFlow · 
 
 ### Routing
 
-All routes live under `apps/web/app/`:
+All routes live under `app/`:
 
 | Route | Purpose |
 |---|---|
@@ -64,7 +66,7 @@ All shared types live in `types/index.ts`:
 
 ### Design tokens
 
-Tokens are defined as CSS custom properties in `app/globals.css` and mirrored in `tailwind.config.ts`. Always use the token names rather than raw hex values:
+Tokens are defined as CSS custom properties in `app/globals.css` and mirrored in `tailwind.config.ts`. Prefer Tailwind token classes over raw hex values where tokens exist; some existing code (e.g. `components/ui/Badge.tsx`) uses raw hex for colors not fully covered by tokens:
 
 - Background layers: `bg-app` → `bg-surface-1` → `bg-surface-2` → `bg-surface-3` → `bg-surface-4` (darkest to lightest)
 - Foreground: `fg-1` (primary) through `fg-4` (disabled)
@@ -100,7 +102,7 @@ Use the global `.data-table` CSS class on `<table>` elements. This applies consi
 - Sans: Geist (`var(--font-sans)`) — body and UI text
 - Mono: JetBrains Mono (`var(--font-mono)`) — dependency names, versions, CVE IDs, commands, table headers
 
-Font sizes are custom tokens: `text-[10px]` through `text-[13px]`. Use `text-[11px]` for dense table content, `text-[12px]` for most body text.
+Font sizes are configured as Tailwind tokens in `tailwind.config.ts`: use `text-10`, `text-11`, `text-12`, `text-13`. Use `text-11` for dense table content, `text-12` for most body text.
 
 ### Animation
 
@@ -112,8 +114,8 @@ Font sizes are custom tokens: `text-[10px]` through `text-[13px]`. Use `text-[11
 
 ## Adding a new page
 
-1. Create `app/<route>/page.tsx`
+1. Create `apps/web/app/<route>/page.tsx`
 2. Add a `'use client'` directive if the page uses React state or hooks
 3. Import `<PageHeader>` and `<ProjectTabs>` if it's a project-scoped view
-4. Add the route to `NAV_ITEMS` in `components/layout/Sidebar.tsx`
-5. Data: import from `lib/mock-data.ts` for now, or call functions from `lib/api.ts`
+4. Add the route to `NAV_ITEMS` in `apps/web/components/layout/Sidebar.tsx`
+5. Data: import from `apps/web/lib/mock-data.ts` for now, or call functions from `apps/web/lib/api.ts`
