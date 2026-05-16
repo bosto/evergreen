@@ -54,8 +54,8 @@ apps/web/
 │   └── settings/
 ├── components/
 │   ├── graph/            # ReactFlow dependency graph
-│   ├── layout/           # Sidebar, TopBar
-│   └── ui/               # Badge, Button, Card, MetaPill, ProjectTabs
+│   ├── layout/           # Sidebar, TopBar, ProjectTabs
+│   └── ui/               # Badge, Button, Card, MetaPill
 ├── lib/
 │   ├── api.ts            # API functions with mock fallback
 │   ├── mock-data.ts      # Static mock data
@@ -74,7 +74,7 @@ Currently, pages import directly from `lib/mock-data.ts`. To connect a real back
 
 The app is dark-mode only. Design tokens are defined as CSS custom properties in `app/globals.css` and mirrored in `tailwind.config.ts`:
 
-- **Backgrounds**: `bg-app` → `bg-surface-1` → `bg-surface-4` (dark to light)
+- **Backgrounds**: `bg-app` → `bg-surface-1` → `bg-surface-2` → `bg-surface-3` → `bg-surface-4` (dark to light)
 - **AI accent**: `accent-ai` (`#6BE5C6` teal) — active nav, AI headers, primary actions
 - **Severity**: `sev-critical` · `sev-high` · `sev-medium` · `sev-low`
-- **Status**: `status-success` · `status-failed` · `status-running`
+- **Status**: `status-success` · `status-failed` · `status-warning` · `status-running` · `status-pending`
